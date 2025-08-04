@@ -173,6 +173,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Calendar, Search, Clock, MapPin, User } from 'lucide-vue-next'
+// import AppTopbar from './AppTopbar.vue'
 
 // Use the correct icon names
 const CalendarIcon = Calendar;
