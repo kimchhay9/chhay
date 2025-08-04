@@ -1,0 +1,30 @@
+@font-face {
+    font-family: 'Moul';
+    src: url('./assets/font/Moul.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'content';
+    src: url('./assets/font/Content-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+.moul {
+    font-family: 'Moul', sans-serif;
+    font-size: 1.2em;
+    line-height: 1.5;
+    color: #333;
+}
+.moulSmall {
+    font-family: 'Moul', sans-serif;
+    font-size: 1em;
+    line-height: 1.5;
+    color: #333;
+}
+.content {
+    font-family: 'content', sans-serif;
+    font-size: 0.8em;
+    line-height: 1.5;
+    color: #333;
+}
