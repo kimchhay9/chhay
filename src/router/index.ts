@@ -1,3 +1,4 @@
+import { vue } from '@vitejs/plugin-vue';
 import { createRouter, createWebHistory } from "vue-router"
 import type { RouteRecordRaw } from "vue-router"
 import HomeView from "@/views/HomeView.vue"
@@ -7,6 +8,10 @@ import Dashboard from "@/components/Dashboard1.vue"
 import AppLayout from "@/layout/AppLayout.vue"
 import Timetable from "@/components/Timetable.vue"
 import Viewscores from "@/components/Viewscores.vue"
+import Choosecourse from "@/components/Choosecourse.vue"
+import Profile from "../components/Profile.vue"
+
+
 const routes: RouteRecordRaw[] = [
   // Login route - standalone (no sidebar)
   {
@@ -41,10 +46,23 @@ const routes: RouteRecordRaw[] = [
         component: Timetable,
       },
       {
-        path: "score", // Add this new route
-        name: "score",
+        path: "viewscores",// Add this new route
+        name: "Viewscores",
         component: Viewscores,
       },
+      {
+        path: "choosecourse",// Add this new route
+        name: "Choosecourse",
+        component: Choosecourse,
+      },
+      {
+       path: '/profile',
+      name: 'Profile',
+      component: Profile,
+      },
+    
+
+      
     ],
   },
 ]

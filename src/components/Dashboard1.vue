@@ -7,16 +7,22 @@
       <nav class="p-4 space-y-2">
         
         <router-link
-          to="/dashboard"
+          to="/timetable"
           class="block px-3 py-2 rounded hover:bg-blue-100"
         >
-          Dashboard
+          Timetable
         </router-link>
         <router-link
           to="/student"
           class="block px-3 py-2 rounded hover:bg-blue-100"
         >
           Student Registration
+        </router-link>
+        <router-link
+          to="/Viewscores"
+          class="block px-3 py-2 rounded hover:bg-blue-100"
+        >
+          Viewscores
         </router-link>
       </nav>
     </aside>

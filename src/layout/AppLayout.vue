@@ -11,7 +11,7 @@
           <button class="layout-menu-button" @click="toggleSidebar">
             <i class="pi pi-bars"></i>
           </button>
-          <h2>SMIS</h2>
+          <h2>EFISMIS</h2>
         </div>
 
         <div class="right-topbar">
@@ -31,11 +31,13 @@
 
             <div v-if="profileDropdownVisible" class="profile-dropdown">
               <ul>
-                <li><a href="#">Profile</a></li>
+                <li><RouterLink to="profile">Profile</RouterLink></li>
                 <li><a href="#">Settings</a></li>
                 <li><a href="#">Logout</a></li>
               </ul>
             </div>
+            
+
           </div>
         </div>
       </div>

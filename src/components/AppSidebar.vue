@@ -10,28 +10,45 @@
             <span>Dashboard</span>
           </router-link>
         </li>
-        <li class="nav-item">
-          <router-link to="/student" class="nav-link" active-class="active">
-            <i class="pi pi-user nav-icon"></i>
-            <span>Student</span>
-
-          </router-link>
-        </li>
+        
         <li class="nav-item">
     <router-link to="/timetable" class="nav-link" active-class="active">
       <i class="pi pi-calendar nav-icon"></i>
       <span>Timetable</span>
     </router-link>
+        </li>
+       <li class="nav-item">
+    <router-link to="/choosecourse" class="nav-link" active-class="active">
+      <i class="pi pi-book nav-icon"></i>
+      <span>ChooseCourse</span>
+    </router-link>
   </li>
+        <li class="nav-item">
+          <router-link to="/Viewscores" class="nav-link" active-class="active">
+            <i class="pi  pi-clipboard nav-icon "></i>
+            <span>Viewscores</span>
+          </router-link>
+        </li>
+        <li class="nav-item">
+          <router-link to="/student" class="nav-link" active-class="active">
+            <i class="pi pi-users nav-icon"></i>
+            <span>Student</span>
 
-        
+          </router-link>
+        </li>
+        <li class="nav-item">
+          <router-link to="/profile" class="nav-link" active-class="active">
+            <i class="pi pi-user nav-icon"></i>
+            <span>Profile</span>
+
+          </router-link>
+        </li>
         <li class="nav-item">
           <router-link to="/login" class="nav-link" active-class="active">
-            <i class="pi pi-user nav-icon"></i>
+            <i class="pi pi-globe nav-icon"></i>
             <span>Login</span>
           </router-link>
         </li>
-        
       </ul>
       
     </div>

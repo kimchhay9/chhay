@@ -44,15 +44,16 @@
         class="bg-blue-500 text-white px-4 py-2 rounded"
         @click="$refs.fileUpload.click()"
       >
-        Upload Photo
+        រូបថតថ្មី៤X៦
       </button>
+      
     </div>
         </div>
         
       </div>
       <div class="body  w-full">
         <div class="title text-center">
-          <h1 class="moul">ប្រវត្តរូបសង្ខេប</h1>
+          <h1 class="moul">ប្រវត្តិរូបសង្ខេប</h1>
         </div>
         <div class="personTitle">
           <h1 class="moulSmall">ព័ត៌មានផ្ទាល់ខ្លួន</h1>
@@ -60,15 +61,15 @@
         <div class="personalDetail">
           <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
             <div class="personalId flex items-center">
-              <label class="content nowrap" for="">លេខអត្តសញ្ញាណប័ណ<span class="text-red-600">*</span></label>
+              <label class="content nowrap" for="">លេខអត្តសញ្ញាណប័ណ្ណ<span class="text-red-600">*</span></label>
               <input type="text" v-model="form.idNumber" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center">
-              <label class="content nowrap" for="">កោត្ដនាម​និងនាម<span class="text-red-600">*</span></label>
+              <label class="content nowrap" for="">គោត្ដនាម ​និងនាម<span class="text-red-600">*</span></label>
               <input type="text" v-model="form.name" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center">
-              <label class="content nowrap" for="">អក្សរឡាតាំង<span class="text-red-600">*</span></label>
+              <label class="content nowrap" for="">អក្សរពុម្ភឡាតាំង<span class="text-red-600">*</span></label>
               <input type="text" v-model="form.engName" class="inp focus:outline-none border-0">
             </div>
             <div class="gender flex">
@@ -95,29 +96,57 @@
               <input type="text" v-model="form.nationality" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">កើតនៅរាជធានី​ ខេត្ត<span class="text-red-600">*</span></label>
-              <input type="text" v-model="form.birthplace" class="inp focus:outline-none border-0">
+              <label class="content nowrap" for="">កើតនៅរាជធានី​/ខេត្ត<span class="text-red-600">*</span></label>
+              
+            <select
+  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  <option disabled selected>Select</option>
+  <option v-for="data in placeOptions" :key="data.id" :value="data.name">
+    {{ data.name }}
+  </option>
+</select>
+
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">ឃុំសង្កាត់<span class="text-red-600">*</span></label>
-              <input type="text" v-model="form.address" class="inp focus:outline-none border-0">
+              <label class="content nowrap" for="">ឃុំ/សង្កាត់<span class="text-red-600">*</span></label>
+              <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
+               <select
+  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  <option disabled selected>Select</option>
+  <option v-for="data in communesData" :key="data.id" :value="data.name">
+    {{ data.name }}
+  </option>
+</select>
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">ក្រុងស្រុកខណ្ឌ<span class="text-red-600">*</span></label>
-              <input type="text" v-model="form.address" class="inp focus:outline-none border-0">
+              <label class="content nowrap" for="">ក្រុង/ស្រុក/ខណ្ឌ<span class="text-red-600">*</span></label>
+              <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
+               <select
+  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  <option disabled selected>Select</option>
+  <option v-for="data in districtsData" :key="data.id" :value="data.name">
+    {{ data.name }}
+  </option>
+</select>
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ភូមិ​<span class="text-red-600">*</span></label>
-              <input type="text" v-model="form.address" class="inp focus:outline-none border-0">
+              <select
+  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  <option disabled selected>Select</option>
+  <option v-for="data in villagesData" :key="data.id" :value="data.name">
+    {{ data.name }}
+  </option>
+</select>
             </div>
           </div>
           <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">លេខផ្ទាល់ខ្លួន</label>
+              <label class="content nowrap" for="">លេខទូរស័ព្ទផ្ទាល់ខ្លួន</label>
               <input type="text" v-model="form.ownNumber" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">លេខក្នុងករណីបន្ទាន់</label>
+              <label class="content nowrap" for="">លេខទូរស័ព្ទក្នុងករណីបន្ទាន់</label>
               <input type="text" v-model="form.urgentNumber" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
@@ -125,7 +154,7 @@
               <input type="text" v-model="form.Email" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">លេខរបស់អង្គភាព</label>
+              <label class="content nowrap" for="">លេខទូរស័ព្ទរបស់អង្គភាព</label>
               <input type="text" v-model="form.placeNumber" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
@@ -135,7 +164,7 @@
           </div>
           <div class="row grid mt-4 w-full">
             <div class="personalId flex items-center w-full ">
-              <label class="moulSmall nowrap" for="">អាស័យដ្ឋានបច្ចុប្បន្ន</label>
+              <label class="moulSmall nowrap" for="">អាស័យដ្ឋានបច្ចុប្បន្ន​ :</label>
               <input type="text" v-model="form.currentAddress" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
@@ -144,15 +173,15 @@
           </div>
           <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">ធ្ចើការនៅក្រសួងអង្គភាពស្ថាប័ន</label>
+              <label class="content nowrap" for="">ធ្ចើការនៅក្រសួង/អង្គភាព/ស្ថាប័ន</label>
               <input type="text" v-model="form.workOrganization" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">មុខតំណែង</label>
+              <label class="content nowrap" for="">មុខតំណែង​បច្ជុប្បន្ន</label>
               <input type="text" v-model="form.position" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">ក្របខ័ណ្ណ​​ ថានន្តរស័ក្តិនិងថ្នាក់</label>
+              <label class="content nowrap" for="">ក្របខ័ណ្ណ​​ ឋានន្តរស័ក្តិ និងថ្នាក់</label>
               <input type="text" v-model="form.Level" class="inp focus:outline-none border-0">
             </div>
             <div class="personalId flex items-center ">
@@ -162,7 +191,7 @@
           </div>
           <div class="row grid mt-4 w-full">
             <div class="personalId flex items-center w-full ">
-              <label class="moulSmall nowrap" for="">អតីតភាពការងារ(គិតចាប់ចូលបម្រើការងារ​​ មុខងារសាធារណ)</label>
+              <label class="moulSmall nowrap" for="">អតីតភាពការងារ(គិតពីថ្ងៃចូលបម្រើការងារក្នុង​​មុខងារសាធារណៈ​ ឬការងាររដ្ឋ):</label>
               <input type="text" v-model="form.pastWork" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
@@ -182,7 +211,7 @@
               </select>
             </div>
             <div class="personalId flex items-center w-full ">
-              <label class="content nowrap" for="">ភាសាភ្សេងទៀត</label>
+              <label class="content nowrap" for="">ភាសាផ្សេងទៀត</label>
               <input type="text" v-model="form.otherLangauge" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
@@ -192,21 +221,22 @@
               <input type="text" v-model="form.cultureLevel" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
-          <div class="row grid mt-4 w-full">
-            <div class="personalId flex items-center w-full ">
-              <label class="content nowrap" for="">ថ្ងៃបញ្ចប់ការសិក្សា</label>
-              <input type="text" v-model="form.endDateStudy" class="inp focus:outline-none border-0 w-full">
+          
+          <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
+            <div class="personalId flex items-center ">
+              <label class="content nowrap" for="">ថ្ងៃខែឆ្នាំបញ្ចប់ការសិក្សា</label>
+               <input type="date"  class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
           <div class="row grid mt-4 w-full">
             <div class="personalId flex items-center w-full ">
-              <label class="moulSmall nowrap" for="">កម្រិតសញ្ញាបត្រចុងក្រោយ</label>
+              <label class="moulSmall nowrap" for="">កម្រិតសញ្ញាបត្រចុងក្រោយៈ</label>
               <input type="text" v-model="form.lastCertification" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
           <div class="row grid mt-4 w-full">
             <div class="personalId flex items-center w-full ">
-              <label class="content nowrap" for="">គ្រិះស្ថានសិក្សា</label>
+              <label class="content nowrap" for="">គ្រឺំះស្ថានសិក្សា</label>
               <input type="text" v-model="form.studyIndustry" class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
@@ -218,18 +248,18 @@
           </div>
           <div class="row grid mt-4 w-full">
             <div class="personalId flex items-center w-full ">
-              <label class="content nowrap" for="">ថ្ងៃបញ្ចប់ការសិក្សា</label>
-              <input type="text" v-model="form.endDateStudy2" class="inp focus:outline-none border-0 w-full">
+              <label class="content nowrap" for="">ថ្ងៃខែឆ្នាំបញ្ចប់ការសិក្សា</label>
+              <input type="date"  class="inp focus:outline-none border-0 w-full">
             </div>
           </div>
-          <Table titleWork="ព័តមានពាក់ព័ន្ទក្នុងមុខងារសាធារណ"/>
-          <Table titleWork="ព័តមានពាក់ព័ន្ទក្នុងមុខងារហិរញវត្ថុសាធារណ"/>
+          <Table titleWork="ព័តមានពាក់ព័ន្ធការងារក្នុងមុខងារសាធារណៈ"/>
+          <Table titleWork="ព័តមានពាក់ព័ន្ធការងារក្នុងមុខងារហិរញវត្ថុសាធារណៈ"/>
           <div class="policy bg-gray-100 p-4 mt-4">
             <div class="title text-center">
-              <h1 class="content">ខ្ញុំបាទនាងខ្ញុំសុំទទួលខុសត្រូវចមពោះមុខច្បាប់ ព័ត៌មានបំពេញក្នុងប្រវត្តរូបខាងលើនេះពិតជាត្រឹមត្រូវពិតប្រាកដមែន</h1>
+              <h1 class="content">ខ្ញុំបាទ/នាងខ្ញុំសុំទទួលខុសត្រូវចមពោះមុខច្បាប់ ព័ត៌មានបំពេញក្នុងប្រវត្តរូបខាងលើនេះពិតជាត្រឹមត្រូវពិតប្រាកដមែន។</h1>
             </div>
             <div class="personTitle mt-4">
-              <h1 class="content">បានឃើញនិងបញ្ជាក់ថាព័តមានដែលលោក​​ លោកស្រី</h1>
+              <h1 class="content">បានឃើញ និងបញ្ជាក់ថា ព័ត៌មានដែលលោក​​/លោកស្រី</h1>
             </div>
             <div class="row grid mt-4 w-full">
               <div class="personalId flex items-center w-full ">
@@ -242,11 +272,11 @@
             </div>
             <div class="row grid grid-cols-2 mt-4">
               <div class="personalId flex items-center ">
-                <label class="content nowrap font-bold" for="">ថ្ងៃដែលប្រធានអង្គាភាពចុះហត្ថលេខា</label>
+                <label class="content nowrap font-bold" for="">ថ្ងៃខែឆ្នាំដែលប្រធានអង្គភាពចុះហត្ថលេខា</label>
                 <input type="date" v-model="form.organizationLeaderSignDate" class="inp focus:outline-none border-0 w-full">
               </div>
               <div class="personalId flex items-center ">
-                <label class="content nowrap font-bold" for="">ថ្ងៃដែលសាមីខ្លួនចុះហត្ថលេខា</label>
+                <label class="content nowrap font-bold" for="">ថ្ងៃខែឆ្នាំដែលសាមីខ្លួនចុះហត្ថលេខា</label>
                 <input type="date" v-model="form.personalSign" class="inp focus:outline-none border-0 w-full">
               </div>
             </div>
@@ -261,10 +291,12 @@
               <h1 class="content">(៥). ប្រកាស ឬសេចក្តីសម្រេច ឬដីកា បញ្ជាក់ពីការតែងតាំងជា ក្រុមការងារថវិកាក្រុមលទ្ធកម្ម រជ្ជទេយ្យករបុរេប្រទាន/រង រជ្ជទេយ្យករ ចំណូល/រង ក្រុមការងារគ្រប់គ្រងបញ្ជីសារពីភណ្ឌទ្រព្យសម្បត្តិរដ្ឋ,ឬសេចក្តីបញ្ជាក់របស់ប្រធាន អង្គភាព ថាកំពុងបម្រើការងារពាក់ព័ន្ធនឹងជំនាញដែលត្រូវសិក្សា (តាមទម្រង់ B1 ដូចមានជូនភ្ជាប់), និង</h1>
               <h1 class="content">(៦). អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ (ថតចម្លង)។</h1>
               <h1 class="content">..............</h1>
+              <h1 class="content">-ប្រធានអង្គភាព សំដៅដល់ប្រធាននាយកដ្ឋានបុគ្គលិក ឬប្រធានអង្គភាពដែលទទួលបន្ទុកគ្រប់គ្រងបុគ្គលិក ឬប្រធានអង្គភាពគ្រប់គ្រងផ្ទាល់។</h1>
             </div>
             <div class="btn flex gap-4 justify-end">
-              <button class="bg-blue-800 text-white px-4 py-2 rounded mt-4">
+              <button class="bg-green-500 text-white px-4 py-2 rounded mt-4">
                 <span class="content">បញ្ជូន</span>
+
               </button>
               <button class="text-white px-4 py-2 rounded mt-4">
                 <span class="content">កំណត់ឡើងវិញ</span>
@@ -282,6 +314,8 @@ import { reactive } from 'vue'
 import { ref } from 'vue'
 import Table from './Table.vue'
 import { Tab } from 'primevue'
+
+
 
 const form = reactive({
   firstName: '',
@@ -307,6 +341,42 @@ function handleFileUpload(event) {
     previewImage.value = URL.createObjectURL(file)
   }
 }
+const placeOptions = ref(
+[{"id": 1, "name": "Banteay Meanchey"},
+ {"id": 10, "name": "Kratie"},
+ {"id": 11, "name": "Mondul Kiri"},
+ {"id": 12, "name": "Phnom Penh"},
+ {"id": 13, "name": "Preah Vihear"},
+ {"id": 14, "name": "Prey Veng"},
+ {"id": 15, "name": "Pursat"},
+ {"id": 16, "name": "Ratanak Kiri"},
+ {"id": 17, "name": "Siemreap"},
+ {"id": 18, "name": "Preah Sihanouk"},
+ {"id": 19, "name": "Stung Treng"},
+ {"id": 2, "name": "Battambang"},
+ {"id": 20, "name": "Svay Rieng"},
+ {"id": 21, "name": "Takeo"},
+ {"id": 22, "name": "Oddar Meanchey"},
+ {"id": 23, "name": "Kep"},
+ {"id": 24, "name": "Pailin"},
+ {"id": 25, "name": "Tboung Khmum"},
+ {"id": 3, "name": "Kampong Cham"},
+ {"id": 4, "name": "Kampong Chhnang"},
+ {"id": 5, "name": "Kampong Speu"},
+ {"id": 6, "name": "Kampong Thom"},
+ {"id": 7, "name": "Kampot"},
+ {"id": 8, "name": "Kandal"},
+ {"id": 9, "name": "Koh Kong"}]
+)
+import communes from '/src/db/communes.json'
+import districts from '/src/db/districts.json'
+import villages from '/src/db/villages.json'
+
+const districtsData = ref(districts);
+const communesData = ref(communes);
+const villagesData = ref(villages);
+
+
 </script>
 
 <style scoped>
