@@ -13,7 +13,7 @@
         
         <li class="nav-item">
     <router-link to="/timetable" class="nav-link" active-class="active">
-      <i class="pi pi-calendar nav-icon"></i>
+      <i class="pi pi-clock nav-icon"></i>
       <span>Timetable</span>
     </router-link>
         </li>
@@ -33,6 +33,13 @@
           <router-link to="/student" class="nav-link" active-class="active">
             <i class="pi pi-users nav-icon"></i>
             <span>Student</span>
+
+          </router-link>
+        </li>
+        <li class="nav-item">
+          <router-link to="/schedule" class="nav-link" active-class="active">
+            <i class="pi pi-calendar nav-icon"></i>
+            <span>Schedule</span>
 
           </router-link>
         </li>

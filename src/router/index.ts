@@ -10,6 +10,7 @@ import Timetable from "@/components/Timetable.vue"
 import Viewscores from "@/components/Viewscores.vue"
 import Choosecourse from "@/components/Choosecourse.vue"
 import Profile from "../components/Profile.vue"
+import Schedule from "@/components/Schedule.vue" 
 
 
 const routes: RouteRecordRaw[] = [
@@ -59,6 +60,11 @@ const routes: RouteRecordRaw[] = [
        path: '/profile',
       name: 'Profile',
       component: Profile,
+      },
+      {
+       path: '/schedule',
+      name: 'Schedule',
+      component: Schedule,
       },
     
 

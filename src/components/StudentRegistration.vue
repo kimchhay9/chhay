@@ -99,7 +99,7 @@
               <label class="content nowrap" for="">កើតនៅរាជធានី​/ខេត្ត<span class="text-red-600">*</span></label>
               
             <select
-  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  class="p-2 border border-gray-300 w-35 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
   <option v-for="data in placeOptions" :key="data.id" :value="data.name">
     {{ data.name }}
@@ -111,7 +111,7 @@
               <label class="content nowrap" for="">ឃុំ/សង្កាត់<span class="text-red-600">*</span></label>
               <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
                <select
-  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  class="p-2 border border-gray-300 w-40 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
   <option v-for="data in communesData" :key="data.id" :value="data.name">
     {{ data.name }}
@@ -122,7 +122,7 @@
               <label class="content nowrap" for="">ក្រុង/ស្រុក/ខណ្ឌ<span class="text-red-600">*</span></label>
               <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
                <select
-  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  class="p-2 border border-gray-300 w-35 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
   <option v-for="data in districtsData" :key="data.id" :value="data.name">
     {{ data.name }}
@@ -132,7 +132,7 @@
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ភូមិ​<span class="text-red-600">*</span></label>
               <select
-  class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+  class="p-2 border border-gray-300 w-50 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
   <option v-for="data in villagesData" :key="data.id" :value="data.name">
     {{ data.name }}
@@ -143,19 +143,19 @@
           <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">លេខទូរស័ព្ទផ្ទាល់ខ្លួន</label>
-              <input type="text" v-model="form.ownNumber" class="inp focus:outline-none border-0">
+              <input type="text " v-model="form.ownNumber" class="inp focus:outline-none w-35 border-0">
             </div>
             <div class="personalId flex items-center ">
-              <label class="content nowrap" for="">លេខទូរស័ព្ទក្នុងករណីបន្ទាន់</label>
-              <input type="text" v-model="form.urgentNumber" class="inp focus:outline-none border-0">
+              <label class="content nowrap " for="">លេខទូរស័ព្ទក្នុងករណីបន្ទាន់</label>
+              <input type="text" v-model="form.urgentNumber" class="inp focus:outline-none w-30 border-0">
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">អុីម៉ែល</label>
-              <input type="text" v-model="form.Email" class="inp focus:outline-none border-0">
+              <input type="text" v-model="form.Email" class="inp focus:outline-none w-50 border-0">
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">លេខទូរស័ព្ទរបស់អង្គភាព</label>
-              <input type="text" v-model="form.placeNumber" class="inp focus:outline-none border-0">
+              <input type="text" v-model="form.placeNumber" class="inp focus:outline-none w-40 border-0">
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ផ្សេងៗ</label>
@@ -174,7 +174,7 @@
           <div class="row grid grid-cols-2 md:grid-cols-4 mt-4">
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ធ្ចើការនៅក្រសួង/អង្គភាព/ស្ថាប័ន</label>
-              <input type="text" v-model="form.workOrganization" class="inp focus:outline-none border-0">
+              <input type="text" v-model="form.workOrganization" class="inp focus:outline-none w-25 border-0">
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">មុខតំណែង​បច្ជុប្បន្ន</label>
@@ -182,7 +182,7 @@
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ក្របខ័ណ្ណ​​ ឋានន្តរស័ក្តិ និងថ្នាក់</label>
-              <input type="text" v-model="form.Level" class="inp focus:outline-none border-0">
+              <input type="text" v-model="form.Level" class="inp focus:outline-none w-35 border-0">
             </div>
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">អត្តលេខមន្ត្រីរាជការ</label>

@@ -8,6 +8,12 @@
         <!-- Tabs -->
         <div class="flex space-x-2">
           <button
+            @click="activeTab = 'all'"
+            :class="activeTab === 'all' ? activeClass : inactiveClass"
+          >
+            All
+          </button>
+          <button
             @click="activeTab = 'short'"
             :class="activeTab === 'short' ? activeClass : inactiveClass"
           >
@@ -28,7 +34,7 @@
           v-for="course in filteredCourses"
           :key="course.id"
           @click="selectCourse(course)"
-          :class="[
+          :class="[ 
             'cursor-pointer p-4 rounded-xl shadow-sm border transition-all duration-200',
             selectedCourse?.id === course.id
               ? 'bg-blue-100 border-blue-400'
@@ -66,13 +72,13 @@
 <script setup>
 import { ref, computed } from 'vue'
 
-// Tab state
-const activeTab = ref('short')
+// Active tab: 'all', 'short', or 'professional'
+const activeTab = ref('all')
 
-// Selected course
+// Currently selected course
 const selectedCourse = ref(null)
 
-// List of all courses
+// All course data
 const allCourses = ref([
   {
     id: 1,
@@ -108,17 +114,18 @@ const allCourses = ref([
   },
 ])
 
-// Filtered list based on active tab
-const filteredCourses = computed(() =>
-  allCourses.value.filter(course => course.type === activeTab.value)
-)
+// Filter courses based on active tab
+const filteredCourses = computed(() => {
+  if (activeTab.value === 'all') return allCourses.value
+  return allCourses.value.filter(course => course.type === activeTab.value)
+})
 
 // Select course
 const selectCourse = (course) => {
   selectedCourse.value = course
 }
 
-// Handle "Choose Course" button
+// Handle choose button
 const chooseCourse = (course) => {
   alert(`You have chosen: ${course.name}`)
 }
