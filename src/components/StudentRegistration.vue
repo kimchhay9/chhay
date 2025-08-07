@@ -99,9 +99,10 @@
               <label class="content nowrap" for="">កើតនៅរាជធានី​/ខេត្ត<span class="text-red-600">*</span></label>
               
             <select
+            v-model="form.province"
   class="p-2 border border-gray-300 w-35 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
-  <option v-for="data in placeOptions" :key="data.id" :value="data.name">
+  <option v-for="data in placeOptions" :key="data.id" :value="data.id">
     {{ data.name }}
   </option>
 </select>
@@ -111,9 +112,10 @@
               <label class="content nowrap" for="">ឃុំ/សង្កាត់<span class="text-red-600">*</span></label>
               <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
                <select
+               v-model="form.communes"
   class="p-2 border border-gray-300 w-40 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
-  <option v-for="data in communesData" :key="data.id" :value="data.name">
+  <option v-for="data in filteredcommunes" :key="data.id" :value="data.name">
     {{ data.name }}
   </option>
 </select>
@@ -122,9 +124,10 @@
               <label class="content nowrap" for="">ក្រុង/ស្រុក/ខណ្ឌ<span class="text-red-600">*</span></label>
               <!-- <input type="text" v-model="form.address" class="inp focus:outline-none border-0"> -->
                <select
+               v-model="form.districts"
   class="p-2 border border-gray-300 w-35 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
-  <option v-for="data in districtsData" :key="data.id" :value="data.name">
+  <option v-for="data in filteredDistricts" :key="data.id" :value="data.name">
     {{ data.name }}
   </option>
 </select>
@@ -132,9 +135,10 @@
             <div class="personalId flex items-center ">
               <label class="content nowrap" for="">ភូមិ​<span class="text-red-600">*</span></label>
               <select
+              v-model="form.villages"
   class="p-2 border border-gray-300 w-50 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
   <option disabled selected>Select</option>
-  <option v-for="data in villagesData" :key="data.id" :value="data.name">
+  <option v-for="data in filteredvillages" :key="data.id" :value="data.name">
     {{ data.name }}
   </option>
 </select>
@@ -314,7 +318,15 @@ import { reactive } from 'vue'
 import { ref } from 'vue'
 import Table from './Table.vue'
 import { Tab } from 'primevue'
+import { computed, watch } from 'vue'
 
+import communes from '/src/db/communes.json'
+import districts from '/src/db/districts.json'
+import villages from '/src/db/villages.json'
+
+const districtsData = ref(districts);
+const communesData = ref(communes);
+const villagesData = ref(villages);
 
 
 const form = reactive({
@@ -341,6 +353,12 @@ function handleFileUpload(event) {
     previewImage.value = URL.createObjectURL(file)
   }
 }
+
+// const filteredDistricts = computed(() => {
+//   return districtsData.value.filter(d => d.province_id === form.province)
+// })
+
+
 const placeOptions = ref(
 [{"id": 1, "name": "Banteay Meanchey"},
  {"id": 10, "name": "Kratie"},
@@ -368,13 +386,36 @@ const placeOptions = ref(
  {"id": 8, "name": "Kandal"},
  {"id": 9, "name": "Koh Kong"}]
 )
-import communes from '/src/db/communes.json'
-import districts from '/src/db/districts.json'
-import villages from '/src/db/villages.json'
 
-const districtsData = ref(districts);
-const communesData = ref(communes);
-const villagesData = ref(villages);
+const filteredDistricts = computed(() => {
+  
+  return districtsData.value.filter(d => d.provinces_id === form.province)
+})
+
+const filteredCommunes = computed(() => {
+  return communesData.value.filter(c => c.districts_id === form.districts)
+})
+
+const filteredVillages = computed(() => {
+  return villagesData.value.filter(v => v.communes_id === form.communes)
+})
+
+
+
+watch(() => form.province, () => {
+  form.districts = ''
+  form.communes = ''
+  form.villages = ''
+})
+
+watch(() => form.districts, () => {
+  form.communes = ''
+  form.villages = ''
+})
+
+watch(() => form.communes, () => {
+  form.villages = ''
+})
 
 
 </script>
