@@ -44,6 +44,13 @@
           </router-link>
         </li>
         <li class="nav-item">
+          <router-link to="/enrollmentthanks" class="nav-link" active-class="active">
+            <i class="pi pi-users nav-icon"></i>
+            <span>EnrollmentThanks</span>
+
+          </router-link>
+        </li>
+        <li class="nav-item">
           <router-link to="/profile" class="nav-link" active-class="active">
             <i class="pi pi-user nav-icon"></i>
             <span>Profile</span>

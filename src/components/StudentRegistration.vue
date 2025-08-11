@@ -402,7 +402,7 @@ const filteredVillages = computed(() => {
 
 
 
-watch(() => form.province, () => {
+watch(() => form.provinces, () => {
   form.districts = ''
   form.communes = ''
   form.villages = ''

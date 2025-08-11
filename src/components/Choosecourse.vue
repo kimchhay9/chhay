@@ -45,12 +45,16 @@
           <p class="text-sm text-blue-800">Duration: {{ course.duration }}</p>
           <p class="text-sm text-blue-800">Instructor: {{ course.instructor }}</p>
           <p class="text-sm text-green-600">Fee: ${{ course.fee }}</p>
-          <button
+         
+          <router-link to="enrollmentthanks">
+ <button
             class="mt-3 px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-sm"
             @click.stop="chooseCourse(course)"
           >
+          
             Choose Course
           </button>
+          </router-link>
         </div>
       </div>
 
